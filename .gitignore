@@ -1,0 +1,30 @@
+# Quartus build output
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.sof
+*.pof
+*.jdi
+*.sld
+*.qarlog
+*.bak
+.qsys_edit/
+
+# ModelSim
+ModelSim/work/
+*.wlf
+transcript
+modelsim.ini
+
+# Python / OS
+__pycache__/
+*.npy
+.DS_Store
+Thumbs.db
