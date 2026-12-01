@@ -48,7 +48,7 @@ module voice_player #(
                     if (!in_gap) begin
                         if (addr==stop) begin in_gap<=1; gap_cnt<=0; voice<=0; end
                         else begin
-                            voice<=$signed(data) <<< 5; // 8 bit sample up to about +-4000
+                            voice<=$signed(data) <<< 7; // 4x louder than before, 8 bit sample up to about +-15500
                             addr<=addr+16'd1;
                         end
                     end else if (gap_cnt==GAP-1) begin

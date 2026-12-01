@@ -222,6 +222,8 @@ reg [2:0] call_delay;
 reg last_winner_p; // who won the last point
 reg call_go;
 reg [23:0] call_seq;
+reg [25:0] call_wait; // counts down to the call
+parameter CALL_WAIT = 26'd40000000; // 0.8 s at 50 mhz, after the point tones and short cheer
 reg [23:0] seq_now;
 wire [3:0] winner_name = last_winner_p ? W_HUMAN : W_COMPUTER;
 wire [3:0] server_pts = server_p ? pts_p : pts_o;
@@ -249,12 +251,17 @@ always @(posedge clk) begin
         last_winner_p <= 0;
         call_go <= 0;
         call_seq <= {6{W_END}};
+        call_wait <= 0;
     end else begin
         call_delay <= {call_delay[1:0], point_p | point_o};
         if (point_p) last_winner_p <= 1;
         else if (point_o) last_winner_p <= 0;
-        call_go <= call_delay[2];
-        if (call_delay[2]) call_seq <= seq_now;
+        // save the call once the score has updated, then wait before saying it
+        if (call_delay[2]) begin
+            call_seq <= seq_now;
+            call_wait <= CALL_WAIT;
+        end else if (call_wait != 0) call_wait <= call_wait - 1'b1;
+        call_go <= (call_wait == 26'd1);
     end
 end
 
