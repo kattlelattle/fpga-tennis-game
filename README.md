@@ -6,9 +6,9 @@ You play against a computer opponent and swing with the space bar on a PS/2 keyb
 
 ![Screens](docs/screens.png)
 
-*Rally, the opponent returning the ball, and the banner after a game. Frames drawn by `tools/preview_frame.py`, a Python copy of the 3D drawing logic.*
-
 [![Demo video](https://img.youtube.com/vi/S4Y5d9R9uFs/maxresdefault.jpg)](https://www.youtube.com/watch?v=S4Y5d9R9uFs)
+
+*Demo video: the game running on the DE1-SoC with a VGA monitor, PS/2 keyboard and speakers.*
 
 ## Controls
 
