@@ -4,6 +4,10 @@ A one-player tennis game for the DE1-SoC (Cyclone V), written in Verilog and Sys
 
 You play against a computer opponent and swing with the space bar on a PS/2 keyboard. When you swing decides where the ball goes: early goes cross-court, on time goes straight, late goes wide. The game follows real tennis scoring, draws a 3D court on a VGA monitor in the style of Wii Tennis, and plays sound effects, crowd cheers and boos, and a recorded umpire calling the score.
 
+![Screens](docs/screens.png)
+
+*Rally, the opponent returning the ball, and the banner after a game. Frames drawn by `tools/preview_frame.py`, a Python copy of the 3D drawing logic.*
+
 <!-- demo video -->
 
 ## Controls
@@ -23,18 +27,13 @@ The LEDs show whether the game is playing or paused, when the hit window is open
 
 ## How it works
 
-```
-PS/2 keyboard -> keyboard_input -> game_fsm -> ball_datapath -> tennis_draw3d -> vga_adapter -> VGA
-                                      |  ^            |
-                                      |  +-- hit_window <- ball_at_player
-                                      |  +-- opponent (LFSR) <- ball_at_opp
-                                      v
-                                tennis_score -> scoreboard, banners, umpire call -> WM8731 audio codec
-```
+![Block diagram](docs/architecture.png)
 
 **Keyboard.** The PS/2 receiver syncs the keyboard clock with two flip-flops and samples data on its falling edge. It reads the 11-bit frame (start bit, 8 data bits LSB first, odd parity, stop bit), decodes scan code set 2 using the F0 break prefix, and ignores key repeat while a key is held down.
 
 **Game FSM.** There are 10 states: IDLE, CLEAR, PLACE, SERVE, TO_OPP, TO_PLAYER, SWING, POINT, OVER and PAUSE. PLACE moves the ball and players back for each serve. Pause remembers the state it came from, and it only takes effect on a clock where nothing else is happening, so a point is never lost.
+
+![Game FSM](docs/game_fsm.png)
 
 **Hit window.** When the ball is 12 px from the racket, a counter starts counting ball movements. The window is 24 px long (about 0.3 s) with contact in the middle, and two comparators split it into early, on-time and late thirds. No swing, or a swing outside the window, is a miss.
 
@@ -60,7 +59,7 @@ The court is a pre-rendered perspective image stored in ROM, and the ball, its s
 
 The testbenches are in `ModelSim/`. From that folder, run `source game_fsm.tcl` for the game FSM and hit detection, or `score.tcl`, `hit_window.tcl` or `keyboard.tcl` for the other modules. Each one prints PASS or FAIL at the end.
 
-`tools/make_3d.py` makes the 3D court image and the perspective table, and `tools/make_voice.py` makes the voice ROM from the recorded words.
+`tools/make_3d.py` makes the 3D court image and the perspective table, `tools/preview_frame.py` draws sample frames of the 3D view, and `tools/make_voice.py` makes the voice ROM from the recorded words.
 
 ## Known issues
 
