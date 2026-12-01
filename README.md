@@ -33,8 +33,6 @@ The LEDs show whether the game is playing or paused, when the hit window is open
 
 **Game FSM.** There are 10 states: IDLE, CLEAR, PLACE, SERVE, TO_OPP, TO_PLAYER, SWING, POINT, OVER and PAUSE. PLACE moves the ball and players back for each serve. Pause remembers the state it came from, and it only takes effect on a clock where nothing else is happening, so a point is never lost.
 
-![Game FSM](docs/game_fsm.png)
-
 **Hit window.** When the ball is 12 px from the racket, a counter starts counting ball movements. The window is 24 px long (about 0.3 s) with contact in the middle, and two comparators split it into early, on-time and late thirds. No swing, or a swing outside the window, is a miss.
 
 **Scoring.** Points, games and sets with deuce and advantage, a tiebreak at 6-6 (first to 7, win by 2), server rotation, and best of 3 sets. I checked the scoring rules against a separate Python model over 20,000 random matches.
